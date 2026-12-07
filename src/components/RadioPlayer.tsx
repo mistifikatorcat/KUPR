@@ -12,7 +12,10 @@ type RadioPlayerProps = {
 // const STREAM_URL =
 //   "https://radio.kupr.cc/listen/kotik_underground_pirate_radio_(kupr_133.7)/radio.mp3";
 
-const STREAM_URL = '/test.mp3'
+// const STREAM_URL = '/test.mp3'
+
+const STREAM_URL =
+  "https://radio.kupr.cc/radio/8000/radio.mp3";
 
 export function RadioPlayer({ onAnalyserReady, onPlaybackChange }: RadioPlayerProps) {
   const audioRef = useRef<HTMLAudioElement>(null);
