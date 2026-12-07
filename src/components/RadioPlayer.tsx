@@ -18,6 +18,7 @@ export function RadioPlayer({ onAnalyserReady, onPlaybackChange }: RadioPlayerPr
   const analyserRef = useRef<AnalyserNode | null>(null);
 
   const [playerState, setPlayerState] = useState<PlayerState>("idle");
+  const [audioDebug, setAudioDebug] = useState("");
 
   const isPlaying = playerState === "playing";
 
@@ -63,6 +64,22 @@ export function RadioPlayer({ onAnalyserReady, onPlaybackChange }: RadioPlayerPr
         onPlaying={() => {
           setPlayerState("playing")
           onPlaybackChange(true)
+          setTimeout(() => {
+            const context = audioContextRef.current;
+            const analyser = analyserRef.current;
+
+            if (!context || !analyser) return;
+
+            const data = new Uint8Array(analyser.fftSize);
+            analyser.getByteTimeDomainData(data);
+
+            const min = Math.min(...data);
+            const max = Math.max(...data);
+
+            setAudioDebug(
+              `Context: ${context.state} | Samples: ${min}–${max}`
+            );
+          }, 3000);
         }}
         onPause={() => {
           setPlayerState("idle")
@@ -91,6 +108,7 @@ export function RadioPlayer({ onAnalyserReady, onPlaybackChange }: RadioPlayerPr
         {playerState === "playing" && "SIGNAL LOCKED"}
         {playerState === "error" && "SIGNAL LOST"}
       </span>
+      <small>{audioDebug}</small>
     </div>
   )
 }
