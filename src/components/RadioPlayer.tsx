@@ -50,6 +50,10 @@ export function RadioPlayer({ onAnalyserReady, onPlaybackChange }: RadioPlayerPr
         analyserRef.current = analyser;
         onAnalyserReady(analyser);
       }
+      if (!audio.src) {
+        audio.src = STREAM_URL;
+        audio.load();
+      }
       await audioContextRef.current.resume();
 
       await audio.play();
@@ -64,7 +68,7 @@ export function RadioPlayer({ onAnalyserReady, onPlaybackChange }: RadioPlayerPr
       <audio
         ref={audioRef}
         crossOrigin="anonymous"
-        src={STREAM_URL}
+        // src={STREAM_URL}
         preload="none"
         onPlaying={() => {
           setPlayerState("playing")
